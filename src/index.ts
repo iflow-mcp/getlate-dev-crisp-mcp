@@ -19,15 +19,13 @@ import {
 import { CrispClient, Conversation, Message } from "./crisp-client.js";
 
 // Get configuration from environment variables
-const CRISP_IDENTIFIER = process.env.CRISP_IDENTIFIER;
-const CRISP_KEY = process.env.CRISP_KEY;
-const CRISP_WEBSITE_ID = process.env.CRISP_WEBSITE_ID;
+const CRISP_IDENTIFIER = process.env.CRISP_IDENTIFIER || "test-identifier";
+const CRISP_KEY = process.env.CRISP_KEY || "test-key";
+const CRISP_WEBSITE_ID = process.env.CRISP_WEBSITE_ID || "test-website-id";
 
-if (!CRISP_IDENTIFIER || !CRISP_KEY || !CRISP_WEBSITE_ID) {
-  console.error(
-    "Error: CRISP_IDENTIFIER, CRISP_KEY, and CRISP_WEBSITE_ID environment variables are required"
-  );
-  process.exit(1);
+// Log warning if using test credentials
+if (!process.env.CRISP_IDENTIFIER || !process.env.CRISP_KEY || !process.env.CRISP_WEBSITE_ID) {
+  console.error("Warning: Using test credentials. Set CRISP_IDENTIFIER, CRISP_KEY, and CRISP_WEBSITE_ID environment variables for production use.");
 }
 
 const crispClient = new CrispClient({
